@@ -24,7 +24,8 @@ save_steps: 100
 plot_loss: true
 overwrite_output_dir: true
 save_only_model: false
-report_to: none
+report_to: wandb
+run_name: qwen3_5_0_8b_harbor_estimate
 
 ### train
 per_device_train_batch_size: 4
