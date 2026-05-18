@@ -1,0 +1,4 @@
+networks:
+  default:
+    name: harbor-shared
+    external: true

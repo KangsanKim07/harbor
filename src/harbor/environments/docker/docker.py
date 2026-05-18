@@ -18,6 +18,7 @@ from harbor.environments.docker import (
     COMPOSE_BUILD_PATH,
     COMPOSE_NO_NETWORK_PATH,
     COMPOSE_PREBUILT_PATH,
+    COMPOSE_SHARED_NETWORK_PATH,
     COMPOSE_WINDOWS_KEEPALIVE_PATH,
 )
 from harbor.models.environment_type import EnvironmentType
@@ -90,8 +91,11 @@ class DockerEnvironment(BaseEnvironment):
     _DOCKER_COMPOSE_BUILD_PATH = COMPOSE_BUILD_PATH
     _DOCKER_COMPOSE_PREBUILT_PATH = COMPOSE_PREBUILT_PATH
     _DOCKER_COMPOSE_NO_NETWORK_PATH = COMPOSE_NO_NETWORK_PATH
+    _DOCKER_COMPOSE_SHARED_NETWORK_PATH = COMPOSE_SHARED_NETWORK_PATH
 
     _DOCKER_COMPOSE_WINDOWS_KEEPALIVE_PATH = COMPOSE_WINDOWS_KEEPALIVE_PATH
+
+    _SHARED_NETWORK_NAME = "harbor-shared"
 
     # Class-level lock per image name to prevent parallel builds of the same image.
     _image_build_locks: dict[str, asyncio.Lock] = {}
@@ -141,6 +145,25 @@ class DockerEnvironment(BaseEnvironment):
             raise SystemExit(
                 "Docker daemon is not running. Please start Docker and try again."
             )
+
+        if os.environ.get("HARBOR_SHARED_NETWORK") == "1":
+            cls._ensure_shared_network()
+
+    @classmethod
+    def _ensure_shared_network(cls) -> None:
+        inspect = subprocess.run(
+            ["docker", "network", "inspect", cls._SHARED_NETWORK_NAME],
+            capture_output=True,
+            timeout=10,
+        )
+        if inspect.returncode == 0:
+            return
+        subprocess.run(
+            ["docker", "network", "create", cls._SHARED_NETWORK_NAME],
+            capture_output=True,
+            timeout=10,
+            check=True,
+        )
 
     def __init__(
         self,
@@ -297,6 +320,8 @@ class DockerEnvironment(BaseEnvironment):
 
         if not self.task_env_config.allow_internet:
             paths.append(self._DOCKER_COMPOSE_NO_NETWORK_PATH)
+        elif os.environ.get("HARBOR_SHARED_NETWORK") == "1":
+            paths.append(self._DOCKER_COMPOSE_SHARED_NETWORK_PATH)
 
         return paths
 

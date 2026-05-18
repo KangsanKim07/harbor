@@ -207,7 +207,7 @@ def call_gpt4v_api(args, openai_client, messages):
             return prompt_tokens, completion_tokens, False, openai_response
 
         except Exception as e:  # pylint: disable=broad-except
-            logging.warning("Error %s, retrying…", type(e).__name__)
+            logging.warning("Error %s: %s, retrying…", type(e).__name__, e)
             if type(e).__name__ == "RateLimitError":
                 time.sleep(10)
             elif type(e).__name__ == "APIError":

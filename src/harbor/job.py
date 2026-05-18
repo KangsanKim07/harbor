@@ -192,6 +192,7 @@ class Job:
     def _maybe_init_existing_job(self):
         self._existing_trial_configs: list[TrialConfig] = []
         self._existing_trial_results: list[TrialResult] = []
+        self._config_mismatch = False
 
         self._previous_trial_results: dict[str, TrialResult] = {}
         self._existing_rewards: EvalsRewardsMap = defaultdict(dict)
@@ -205,10 +206,11 @@ class Job:
             self._job_config_path.read_text()
         )
 
-        if existing_config != self.config:
-            raise FileExistsError(
-                f"Job directory {self.job_dir} already exists and cannot be "
-                "resumed with a different config."
+        self._config_mismatch = existing_config != self.config
+        if self._config_mismatch:
+            logger.warning(
+                f"Job directory {self.job_dir} exists with a different config; "
+                "skipping completed trials and running the rest with the new config."
             )
 
         for trial_dir in self.job_dir.iterdir():
@@ -218,7 +220,7 @@ class Job:
             trial_paths = TrialPaths(trial_dir)
 
             if not trial_paths.result_path.exists():
-                shutil.rmtree(trial_paths.trial_dir)
+                shutil.rmtree(trial_paths.trial_dir, ignore_errors=True)
             else:
                 self._existing_trial_configs.append(
                     TrialConfig.model_validate_json(trial_paths.config_path.read_text())
@@ -265,6 +267,12 @@ class Job:
         matched_existing_indices: set[int] = set()
         reconciled_trial_configs: list[TrialConfig] = []
 
+        completed_task_names: set[str] = (
+            {r.task_name for r in self._existing_trial_results}
+            if self._config_mismatch
+            else set()
+        )
+
         for trial_config in self._trial_configs:
             existing_index = next(
                 (
@@ -278,19 +286,42 @@ class Job:
                 None,
             )
             if existing_index is None:
-                remaining_trial_configs.append(trial_config)
-                reconciled_trial_configs.append(trial_config)
+                if (
+                    self._config_mismatch
+                    and trial_config.task.get_task_id().get_name() in completed_task_names
+                ):
+                    # Config changed but this task already has a result — skip it.
+                    reconciled_trial_configs.append(trial_config)
+                else:
+                    remaining_trial_configs.append(trial_config)
+                    reconciled_trial_configs.append(trial_config)
             else:
                 matched_existing_indices.add(existing_index)
                 reconciled_trial_configs.append(
                     self._existing_trial_configs[existing_index]
                 )
 
-        if len(matched_existing_indices) != len(self._existing_trial_configs):
+        if not self._config_mismatch and len(matched_existing_indices) != len(
+            self._existing_trial_configs
+        ):
             raise ValueError("Existing trial config does not match planned job config.")
 
         self._trial_configs = reconciled_trial_configs
         self._remaining_trial_configs = remaining_trial_configs
+
+        if self._existing_trial_results:
+            total = len(reconciled_trial_configs)
+            completed = total - len(remaining_trial_configs)
+            remaining = len(remaining_trial_configs)
+            print(
+                f"\n{'='*50}\n"
+                f"  RESUME SUMMARY\n"
+                f"{'='*50}\n"
+                f"  Total   : {total}\n"
+                f"  Done    : {completed}\n"
+                f"  Remaining: {remaining}\n"
+                f"{'='*50}\n"
+            )
 
     @staticmethod
     async def _resolve_task_configs(config: JobConfig) -> list[TaskConfig]:
@@ -578,10 +609,16 @@ class Job:
             self._job_lock.harbor = existing_job_lock.harbor
             self._job_lock.invocation = existing_job_lock.invocation
             if existing_job_lock != self._job_lock:
-                raise FileExistsError(
-                    f"Job directory {self.job_dir} already has a lock.json that "
-                    "does not match the resolved job lock."
-                )
+                if self._existing_trial_results:
+                    logger.warning(
+                        f"Job directory {self.job_dir} has a lock.json that does not "
+                        "match the resolved job lock; overwriting to resume."
+                    )
+                else:
+                    raise FileExistsError(
+                        f"Job directory {self.job_dir} already has a lock.json that "
+                        "does not match the resolved job lock."
+                    )
         self._job_lock_path.write_text(
             self._job_lock.model_dump_json(indent=4, exclude_none=True)
         )

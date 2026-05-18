@@ -102,6 +102,7 @@ def start_dev_server() -> tuple[subprocess.Popen, str] | None:
         stderr=subprocess.STDOUT,
         text=True,
         bufsize=1,
+        env={**os.environ, "CHOKIDAR_USEPOLLING": "true"},
     )
 
     url_found = threading.Event()

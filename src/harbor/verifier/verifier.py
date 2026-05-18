@@ -78,7 +78,8 @@ class Verifier:
             )
 
         try:
-            return json.loads(self._trial_paths.reward_json_path.read_text())
+            data = json.loads(self._trial_paths.reward_json_path.read_text())
+            return {k: v for k, v in data.items() if isinstance(v, (int, float))}
         except (ValueError, TypeError) as e:
             raise VerifierOutputParseError(
                 f"Failed to parse rewards from JSON file {

@@ -1,0 +1,134 @@
+===============================================================================================
+Benchmark                     Total    Success  Mdl Fail     Docker    API  Timeout  Other  Missing
+===============================================================================================
+aider_polyglot                 1000   378(37.8%)       508       2     10       12     90        0
+dabstep                        1000   172(17.2%)       828       0      0        0      0        0
+devopsgym                      1000   115(11.5%)       777      52     22       34      0        0
+livecodebench                   500   423(84.6%)        71       0      3        2      1        0
+replicationbench                452    47(10.4%)       383       3      2        5     10        2
+spreadsheetbench_verified      1000   250(25.0%)       594     153      0        0      3        0
+swebench_verified               948   274(28.9%)       671       3      0        0      0        0
+terminal_bench2                 350    97(27.7%)       253       0      0        0      0        0
+theagentcompany                 121    26(21.5%)        29       4     20       11     29        2
+webgen_bench                     56     0( 0.0%)        24       0      0        0      0       32
+widesearch                     1000     0( 0.0%)       918      67      9        6      0        0
+===============================================================================================
+TOTAL                          7427  1782(24.0%)      5056     284     66       70    133       36
+
+
+--- Sample Exception Messages by Category ---
+
+[aider_polyglot_api]
+  1. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  2. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  3. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+
+[aider_polyglot_docker]
+  1. {'exception_type': 'VerifierTimeoutError', 'exception_message': 'Verifier execution timed out after 1800.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n     
+  2. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+
+[aider_polyglot_other]
+  1. {'exception_type': 'RewardFileNotFoundError', 'exception_message': 'No reward file found at outputs/zeroshot/aider_polyglot/2026-05-14__05-02-19/polyglot_cpp_robot-name__q45EHgG/verifier/reward.txt or outputs/zeroshot/aider_polyglot/2026-05-14__05-02-19/polyglot_cpp_robot-name__q45EHgG/verifier/rewa
+  2. {'exception_type': 'RewardFileNotFoundError', 'exception_message': 'No reward file found at outputs/zeroshot/aider_polyglot/2026-05-14__05-02-19/polyglot_cpp_complex-numbers__YGeKWFU/verifier/reward.txt or outputs/zeroshot/aider_polyglot/2026-05-14__05-02-19/polyglot_cpp_complex-numbers__YGeKWFU/ver
+  3. {'exception_type': 'RewardFileNotFoundError', 'exception_message': 'No reward file found at outputs/zeroshot/aider_polyglot/2026-05-14__05-02-19/polyglot_cpp_bank-account__vgNXR6d/verifier/reward.txt or outputs/zeroshot/aider_polyglot/2026-05-14__05-02-19/polyglot_cpp_bank-account__vgNXR6d/verifier/
+
+[aider_polyglot_timeout]
+  1. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  2. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  3. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+
+[devopsgym_api]
+  1. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  2. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  3. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+
+[devopsgym_docker]
+  1. {'exception_type': 'RuntimeError', 'exception_message': 'Docker compose command failed for environment end_to_end_pocketbase__file-handle-leak. Command: docker compose --project-name end_to_end_pocketbase__file-hand__k2dbsjb --project-directory /c2/kangsan/Scheduling/harbor/datasets/devopsgym/end_to
+  2. {'exception_type': 'RuntimeError', 'exception_message': 'Docker compose command failed for environment testgen__elastic__logstash-13914. Command: docker compose --project-name testgen__elastic__logstash-13914__djgreg6 --project-directory /c2/kangsan/Scheduling/harbor/datasets/devopsgym/testgen__elas
+  3. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+
+[devopsgym_timeout]
+  1. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  2. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  3. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+
+[livecodebench_api]
+  1. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  2. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  3. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+
+[livecodebench_other]
+  1. {'exception_type': 'RewardFileNotFoundError', 'exception_message': 'No reward file found at outputs/zeroshot/livecodebench/2026-05-14__12-57-50/arc192_b__bJaSJm9/verifier/reward.txt or outputs/zeroshot/livecodebench/2026-05-14__12-57-50/arc192_b__bJaSJm9/verifier/reward.json', 'exception_traceback':
+
+[livecodebench_timeout]
+  1. {'exception_type': 'RuntimeError', 'exception_message': 'arc195_c__zT8HmNQ: failed to send non-blocking keys: None', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c2/kangsan/Scheduling/harbor/src/harbor/trial/trial.py", line 964, in run\n    await self._execute_agent()\n  File
+  2. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+
+[replicationbench_api]
+  1. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  2. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+
+[replicationbench_docker]
+  1. {'exception_type': 'RuntimeError', 'exception_message': 'Docker compose command failed for environment trgb_std_candle__fit_aseq_bseq. Command: docker compose --project-name trgb_std_candle__fit_aseq_bseq__rapf7ff --project-directory /home/kangsan/.cache/harbor/tasks/7q3BAAKYaDhEidAxNvhkx9/trgb_std_
+  2. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  3. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+
+[replicationbench_other]
+  1. {'exception_type': 'RewardFileNotFoundError', 'exception_message': 'No reward file found at outputs/zeroshot/replicationbench/2026-05-14__11-56-15/eht_resolve__eht_ring_orientatio__cnASiiD/verifier/reward.txt or outputs/zeroshot/replicationbench/2026-05-14__11-56-15/eht_resolve__eht_ring_orientatio_
+  2. {'exception_type': 'RewardFileNotFoundError', 'exception_message': 'No reward file found at outputs/zeroshot/replicationbench/2026-05-14__11-56-15/muse_outflows__narrow_and_broad__KQ6CQwK/verifier/reward.txt or outputs/zeroshot/replicationbench/2026-05-14__11-56-15/muse_outflows__narrow_and_broad__K
+  3. {'exception_type': 'RewardFileNotFoundError', 'exception_message': 'No reward file found at outputs/zeroshot/replicationbench/2026-05-14__11-56-15/disk_ridges__ridge_slope__whytFtF/verifier/reward.txt or outputs/zeroshot/replicationbench/2026-05-14__11-56-15/disk_ridges__ridge_slope__whytFtF/verifie
+
+[replicationbench_timeout]
+  1. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  2. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  3. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+
+[spreadsheetbench_verified_docker]
+  1. {'exception_type': 'VerifierTimeoutError', 'exception_message': 'Verifier execution timed out after 600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n      
+  2. {'exception_type': 'VerifierTimeoutError', 'exception_message': 'Verifier execution timed out after 600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n      
+  3. {'exception_type': 'RuntimeError', 'exception_message': 'Docker compose command failed for environment 51-12. Command: docker compose --project-name 51-12__rbjfjh5 --project-directory /home/kangsan/.cache/harbor/tasks/DEJctDjjrRrw5nFVZh2fcw/51-12/environment -f /c2/kangsan/Scheduling/harbor/src/harb
+
+[spreadsheetbench_verified_other]
+  1. {'exception_type': 'VerifierOutputParseError', 'exception_message': 'Failed to parse rewards from text file outputs/zeroshot/spreadsheetbench_verified/2026-05-14__14-26-10/433-47__kA2Xigk/verifier/reward.txt', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c2/kangsan/Scheduling
+  2. {'exception_type': 'VerifierOutputParseError', 'exception_message': 'Failed to parse rewards from text file outputs/zeroshot/spreadsheetbench_verified/2026-05-14__14-26-10/531-18__ikJv9q5/verifier/reward.txt', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c2/kangsan/Scheduling
+  3. {'exception_type': 'VerifierOutputParseError', 'exception_message': 'Failed to parse rewards from text file outputs/zeroshot/spreadsheetbench_verified/2026-05-14__14-26-10/531-18__jbre9Z9/verifier/reward.txt', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c2/kangsan/Scheduling
+
+[swebench_verified_docker]
+  1. {'exception_type': 'VerifierTimeoutError', 'exception_message': 'Verifier execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n     
+  2. {'exception_type': 'VerifierTimeoutError', 'exception_message': 'Verifier execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n     
+  3. {'exception_type': 'VerifierTimeoutError', 'exception_message': 'Verifier execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n     
+
+[theagentcompany_api]
+  1. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  2. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  3. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+
+[theagentcompany_docker]
+  1. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  2. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  3. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+
+[theagentcompany_other]
+  1. {'exception_type': 'HealthcheckError', 'exception_message': 'Healthcheck failed after 2 consecutive retries: bash /utils/init.sh', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c2/kangsan/Scheduling/harbor/src/harbor/trial/trial.py", line 955, in run\n    await self._environme
+  2. {'exception_type': 'HealthcheckError', 'exception_message': 'Healthcheck failed after 2 consecutive retries: bash /utils/init.sh', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c2/kangsan/Scheduling/harbor/src/harbor/trial/trial.py", line 955, in run\n    await self._environme
+  3. {'exception_type': 'HealthcheckError', 'exception_message': 'Healthcheck failed after 2 consecutive retries: bash /utils/init.sh', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c2/kangsan/Scheduling/harbor/src/harbor/trial/trial.py", line 955, in run\n    await self._environme
+
+[theagentcompany_timeout]
+  1. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  2. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  3. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+
+[widesearch_api]
+  1. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  2. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  3. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+
+[widesearch_docker]
+  1. {'exception_type': 'RuntimeError', 'exception_message': 'Docker compose command failed for environment widesearch/widesearch-ws-en-011. Command: docker compose --project-name widesearch-ws-en-011__uo8dbp3 --project-directory /c2/kangsan/Scheduling/harbor/datasets/widesearch/widesearch-ws-en-011/envi
+  2. {'exception_type': 'RuntimeError', 'exception_message': 'Docker compose command failed for environment widesearch/widesearch-ws-zh-016. Command: docker compose --project-name widesearch-ws-zh-016__k5rdg2m --project-directory /c2/kangsan/Scheduling/harbor/datasets/widesearch/widesearch-ws-zh-016/envi
+  3. {'exception_type': 'RuntimeError', 'exception_message': 'Docker compose command failed for environment widesearch/widesearch-ws-en-075. Command: docker compose --project-name widesearch-ws-en-075__lcncezu --project-directory /c2/kangsan/Scheduling/harbor/datasets/widesearch/widesearch-ws-en-075/envi
+
+[widesearch_timeout]
+  1. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  2. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           
+  3. {'exception_type': 'AgentTimeoutError', 'exception_message': 'Agent execution timed out after 3600.0 seconds', 'exception_traceback': 'Traceback (most recent call last):\n  File "/c1/kangsan/anaconda3/envs/swe/lib/python3.12/asyncio/tasks.py", line 520, in wait_for\n    return await fut\n           

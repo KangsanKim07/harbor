@@ -53,7 +53,7 @@ def clone_devopsbench_repo(repo_dir: Path) -> Path:
                 "git",
                 "clone",
                 "--branch",
-                "end-to-end",
+                "main",
                 "--single-branch",
                 repo_url,
                 str(repo_dir),

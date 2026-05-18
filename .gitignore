@@ -2,6 +2,10 @@
 __pycache__/
 *.py[codz]
 *$py.class
+outputs/
+adapters/webgen_bench/uv.lock
+TheAgentCompany/
+LlamaFactory/
 
 # C extensions
 *.so
